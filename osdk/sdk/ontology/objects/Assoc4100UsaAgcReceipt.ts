@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssociationRule } from './AssociationRule.js';
+import type { Assoc4100UsaAgcSchemeEntry } from './Assoc4100UsaAgcSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IndustryClassification {
+export namespace Assoc4100UsaAgcReceipt {
   export type PropertyKeys =
-    | 'classificationLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hierarchyLevel'
-    | 'isActive'
-    | 'isicCode'
-    | 'lastUpdated'
-    | 'parentCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coveringRules: $SingleLinkAccessor<AssociationRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc4100UsaAgcSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classificationLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace IndustryClassification {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace IndustryClassification {
     /**
      *   property status: active
      *
-     *   display name: 'HierarchyLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hierarchyLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'ReceiptId'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'RootCid'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentCode'
+     *   display name: 'SchemeEntryId'
      */
-    readonly parentCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace IndustryClassification {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IndustryClassification, IndustryClassification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc4100UsaAgcReceipt, Assoc4100UsaAgcReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IndustryClassification.Props = keyof IndustryClassification.Props,
-  > = $Osdk.Instance<IndustryClassification, OPTIONS, K>;
+    K extends keyof Assoc4100UsaAgcReceipt.Props = keyof Assoc4100UsaAgcReceipt.Props,
+  > = $Osdk.Instance<Assoc4100UsaAgcReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IndustryClassification.Props = keyof IndustryClassification.Props,
+    K extends keyof Assoc4100UsaAgcReceipt.Props = keyof Assoc4100UsaAgcReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IndustryClassification extends $ObjectTypeDefinition {
+export interface Assoc4100UsaAgcReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IndustryClassification';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc4100UsaAgcReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IndustryClassification.ObjectSet;
-    props: IndustryClassification.Props;
-    linksType: IndustryClassification.Links;
-    strictProps: IndustryClassification.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'IndustryClassification';
-    description: 'An ISIC-based industry classification node used to scope and categorize association rules.';
-    displayName: 'Industry Classification';
+    objectSet: Assoc4100UsaAgcReceipt.ObjectSet;
+    props: Assoc4100UsaAgcReceipt.Props;
+    linksType: Assoc4100UsaAgcReceipt.Links;
+    strictProps: Assoc4100UsaAgcReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc4100UsaAgcReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-4100-USA-AGC.';
+    displayName: 'ASSOC-4100-USA-AGC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface IndustryClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringRules: $ObjectMetadata.Link<AssociationRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc4100UsaAgcSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      classificationLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface IndustryClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface IndustryClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HierarchyLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      hierarchyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'ReceiptId'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'RootCid'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentCode'
+       *   display name: 'SchemeEntryId'
        */
-      parentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface IndustryClassification extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.IndustryClassification';
+    rid: 'ri.Assoc4100UsaAgcReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IndustryClassification = {
+export const Assoc4100UsaAgcReceipt = {
   type: 'object',
-  apiName: 'IndustryClassification',
+  apiName: 'Assoc4100UsaAgcReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IndustryClassification',
+    rid: 'ri.Assoc4100UsaAgcReceipt',
   },
-} satisfies IndustryClassification & { internalDoNotUseMetadata: { rid: string } } as IndustryClassification;
+} satisfies Assoc4100UsaAgcReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc4100UsaAgcReceipt;
